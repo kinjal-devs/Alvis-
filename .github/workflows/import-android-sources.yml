@@ -1,5 +1,4 @@
 name: Import Android sources into ALVIS
-# Run after the workflow has been merged into the default branch.
 
 on:
   push:
@@ -65,5 +64,4 @@ jobs:
             exit 0
           fi
           git commit -m "Import Mika Android foundation and Coucou Android source"
-          git pull --rebase origin alvis-integration
-          git push --force origin HEAD:alvis-integration
+          git push origin HEAD:alvis-integration
