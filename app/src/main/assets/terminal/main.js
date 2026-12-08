@@ -72,9 +72,9 @@
     try { Bridge.ready(); } catch (e) {}
   }, 50);
 
-  window.mikaWrite = s => { try { term.write(fromB64(s)); } catch (e) {} };
-  window.mikaFocus = () => { try { term.focus(); } catch (e) {} };
-  window.mikaCopyAll = () => {
+  window.alvisWrite = s => { try { term.write(fromB64(s)); } catch (e) {} };
+  window.alvisFocus = () => { try { term.focus(); } catch (e) {} };
+  window.alvisCopyAll = () => {
     try {
       term.selectAll();
       const text = term.getSelection();

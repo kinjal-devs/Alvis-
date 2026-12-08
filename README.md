@@ -5,7 +5,7 @@ ALVIS is the final Android assistant project. Its original dark navy/cyan answer
 ## Repository contents
 
 - `index.html` — lightweight browser preview of the ALVIS answer-display UI.
-- `app/` and `core/` — imported Android assistant foundation, currently still carrying Mika's original package and product identity.
+- `app/` and `core/` — imported Android assistant foundation, currently still carrying ALVIS's original package and product identity.
 - `references/coucou-android/` — Coucou Android source retained as a reference for adapting its floating-island interface.
 - `docs/ANDROID_INTEGRATION.md` — integration decisions, current status, and remaining work.
 

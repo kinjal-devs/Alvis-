@@ -12,11 +12,11 @@ val gitHash: String = runCatching {
 }.getOrNull()?.takeIf { it.isNotEmpty() } ?: "dev"
 
 android {
-    namespace = "com.wangzan101.mika"
+    namespace = "com.alvis.assistant"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.wangzan101.mika"
+        applicationId = "com.alvis.assistant"
         minSdk = 29
         targetSdk = 35
         versionCode = 57
@@ -74,7 +74,7 @@ android {
         // 真机验收时并排安装,保留发行版和用户数据;默认构建标识不变。
         if (providers.gradleProperty("devInstall").isPresent) getByName("debug") {
             applicationIdSuffix = ".dev"
-            resValue("string", "app_name", "Mika Dev")
+            resValue("string", "app_name", "ALVIS Dev")
         }
         // 看流畅度用的包:和发布版一样不可调试(调试包不做预先编译,界面慢好几倍,手感不作数),
         // 用本机调试签名,能直接覆盖调试包、保留数据;可被性能工具采样。./gradlew :app:assemblePerf
@@ -86,7 +86,7 @@ android {
             // 真机比较滑动手感也用优化包,仍覆盖 .dev 测试版并保留它的数据。
             if (providers.gradleProperty("devInstall").isPresent) {
                 applicationIdSuffix = ".dev"
-                resValue("string", "app_name", "Mika Dev")
+                resValue("string", "app_name", "ALVIS Dev")
             }
         }
         // 本地日志检查包：并排安装，允许 adb run-as，首次启动即记录详细 Trace。
@@ -96,7 +96,7 @@ android {
             versionNameSuffix = "-logs"
             isDebuggable = true
             isProfileable = false
-            resValue("string", "app_name", "Mika Logs")
+            resValue("string", "app_name", "ALVIS Logs")
             buildConfigField("boolean", "ADB_LOGS", "true")
             matchingFallbacks += "release"
         }
@@ -170,10 +170,10 @@ androidComponents {
 
 // 发布包签名:assembleRelease 出包后接着用发布密钥签,并带上从旧证书(早期版本用的本机调试证书)换到发布密钥的
 // 证明 signing/mika.lineage,装着旧版的手机能直接覆盖升级。密钥和密码只放在本机 ~/.gradle/gradle.properties
-// (mikaReleaseStoreFile / mikaReleaseStorePassword / mikaReleaseKeyAlias / mikaOldStoreFile),缺了就跳过,
-// 产物仍只是 *-unsigned.apk。签好的包:outputs/apk/release/Mika-v<版本>.apk、Mika-v<版本>-arm64.apk。说明见 docs/dev/release.md
+// (alvisReleaseStoreFile / alvisReleaseStorePassword / alvisReleaseKeyAlias / alvisOldStoreFile),缺了就跳过,
+// 产物仍只是 *-unsigned.apk。签好的包:outputs/apk/release/ALVIS-v<版本>.apk、ALVIS-v<版本>-arm64.apk。说明见 docs/dev/release.md
 val releaseSigning: Map<String, String?> =
-    listOf("mikaReleaseStoreFile", "mikaReleaseStorePassword", "mikaReleaseKeyAlias", "mikaOldStoreFile")
+    listOf("alvisReleaseStoreFile", "alvisReleaseStorePassword", "alvisReleaseKeyAlias", "alvisOldStoreFile")
         .associateWith { providers.gradleProperty(it).orNull }
 val signReleaseApks by tasks.registering {
     description = "Signs the release APKs with the release key and the rotation lineage from the old certificate."
@@ -184,21 +184,21 @@ val signReleaseApks by tasks.registering {
     val apksigner = android.sdkDirectory.resolve("build-tools/${android.buildToolsVersion}/apksigner")
     doLast {
         val out = dir.get().asFile
-        mapOf("universal" to "Mika-v$version.apk", "arm64-v8a" to "Mika-v$version-arm64.apk").forEach { (abi, name) ->
+        mapOf("universal" to "ALVIS-v$version.apk", "arm64-v8a" to "ALVIS-v$version-arm64.apk").forEach { (abi, name) ->
             val signed = out.resolve(name)
             val process = ProcessBuilder(
                 apksigner.path, "sign",
                 // 第一个签名者是旧证书:v1/v2 签名和换钥证明都要它
-                "--ks", releaseSigning.getValue("mikaOldStoreFile"), "--ks-pass", "pass:android",
+                "--ks", releaseSigning.getValue("alvisOldStoreFile"), "--ks-pass", "pass:android",
                 "--ks-key-alias", "androiddebugkey", "--key-pass", "pass:android",
-                "--next-signer", "--ks", releaseSigning.getValue("mikaReleaseStoreFile"),
-                "--ks-pass", "env:MIKA_RELEASE_STORE_PASSWORD", "--ks-key-alias", releaseSigning.getValue("mikaReleaseKeyAlias"),
+                "--next-signer", "--ks", releaseSigning.getValue("alvisReleaseStoreFile"),
+                "--ks-pass", "env:ALVIS_RELEASE_STORE_PASSWORD", "--ks-key-alias", releaseSigning.getValue("alvisReleaseKeyAlias"),
                 "--lineage", lineage.path,
                 // 默认只在 Android 13+ 换用新密钥;minSdk 29 的手机都认 v3 换钥,统一从 Android 9 起用新密钥
                 "--rotation-min-sdk-version", "28",
                 "--out", signed.path, out.resolve("app-$abi-release-unsigned.apk").path,
             ).inheritIO()
-            process.environment()["MIKA_RELEASE_STORE_PASSWORD"] = releaseSigning.getValue("mikaReleaseStorePassword")
+            process.environment()["ALVIS_RELEASE_STORE_PASSWORD"] = releaseSigning.getValue("alvisReleaseStorePassword")
             check(process.start().waitFor() == 0) { "apksigner failed for $name" }
             out.resolve("$name.idsig").delete()
         }

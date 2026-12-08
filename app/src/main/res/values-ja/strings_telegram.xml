@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="telegram_title">Telegram</string>
-    <string name="telegram_intro">自分専用のボットを使って、どの端末の Telegram からでも Mika とチャットできます。共有サーバーは一切通りません。</string>
+    <string name="telegram_intro">自分専用のボットを使って、どの端末の Telegram からでも ALVIS とチャットできます。共有サーバーは一切通りません。</string>
 
     <string name="telegram_status_connected">接続済み</string>
     <string name="telegram_status_connecting">接続中</string>
@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">クイックセットアップ</string>
     <string name="telegram_setup_guide_note">各ユーザーが専用のプライベート Bot を運用するため、メッセージが共有サーバーを経由することはありません。</string>
     <string name="telegram_step1_title">1. @BotFather で Bot を作成</string>
-    <string name="telegram_step1_sub">「開く」を押すと /newbot がコピーされます。@BotFather に送り、表示名と _bot で終わる一意のユーザー名（例: my_mika_bot）を決めてください。</string>
+    <string name="telegram_step1_sub">「開く」を押すと /newbot がコピーされます。@BotFather に送り、表示名と _bot で終わる一意のユーザー名（例: my_alvis_bot）を決めてください。</string>
     <string name="telegram_open_botfather">開く</string>
     <string name="telegram_step2_title">2. HTTP API トークンをコピー</string>
     <string name="telegram_step2_sub">@BotFather から届いた API トークンをコピーして下に貼り付け、「確認してペアリング」を押します。</string>
@@ -41,7 +41,7 @@
     <string name="telegram_open_in_telegram">Telegram で開く</string>
     <string name="telegram_copy_pair_link">リンクをコピー</string>
     <string name="telegram_pair_failed">ペアリングに失敗したかタイムアウトしました。もう一度お試しください。</string>
-    <string name="telegram_pair_welcome">Mika と接続しました！ここからタスク、質問、画像を送信できます。</string>
+    <string name="telegram_pair_welcome">ALVIS と接続しました！ここからタスク、質問、画像を送信できます。</string>
 
     <string name="telegram_connection">接続設定</string>
     <string name="telegram_receive">Telegram メッセージを受信</string>
@@ -52,7 +52,7 @@
     <string name="telegram_owner_label">ペアリング済みオーナー</string>
     <string name="telegram_test_send">テスト送信</string>
     <string name="telegram_open_bot_chat">チャットを開く</string>
-    <string name="telegram_test_message">Mika からのテストメッセージです。Telegram 配信は正常に動作しています。</string>
+    <string name="telegram_test_message">ALVIS からのテストメッセージです。Telegram 配信は正常に動作しています。</string>
     <string name="telegram_test_ok">テストメッセージを Telegram に送信しました</string>
     <string name="telegram_unbind">Bot の連携を解除</string>
     <string name="telegram_unbind_confirm">保存された Bot トークンを削除し、Telegram アカウントの連携を解除しますか？いつでも再ペアリングできます。</string>
@@ -66,7 +66,7 @@
     <string name="telegram_cap_phone">スマホ自動操作とリモートロック解除</string>
     <string name="telegram_footer">1 対 1 の個人チャット専用：ペアリングしたあなたの Telegram アカウントのみ応答し、グループや他の人は無視されます。</string>
 
-    <string name="telegram_notif_title">Mika Telegram 稼働中</string>
+    <string name="telegram_notif_title">ALVIS Telegram 稼働中</string>
     <string name="telegram_notif_body">ペアリング済み Telegram アカウントからのコマンドを待機中</string>
     <string name="telegram_turn_off">オフにする</string>
     <string name="telegram_image_receive_failed">画像を受信できなかったためタスクを開始しませんでした。枚数やサイズを減らして再送してください。</string>

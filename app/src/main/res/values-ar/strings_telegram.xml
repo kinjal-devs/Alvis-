@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="telegram_title">Telegram</string>
-    <string name="telegram_intro">تحدّث مع Mika من Telegram على أي جهاز باستخدام بوتك الخاص. لا يمر أي شيء عبر خادم مشترك.</string>
+    <string name="telegram_intro">تحدّث مع ALVIS من Telegram على أي جهاز باستخدام بوتك الخاص. لا يمر أي شيء عبر خادم مشترك.</string>
 
     <string name="telegram_status_connected">متصل</string>
     <string name="telegram_status_connecting">جارٍ الاتصال</string>
@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">إعداد سريع</string>
     <string name="telegram_setup_guide_note">يشغّل كل مستخدم بوت Telegram الخاص به حتى لا تمر الرسائل عبر أي خادم مشترك.</string>
     <string name="telegram_step1_title">1. أنشئ بوتًا عبر @BotFather</string>
-    <string name="telegram_step1_sub">اضغط فتح (ينسخ ‎/newbot تلقائياً)، أرسله إلى ‎@BotFather، اختر اسماً ثم اسم مستخدم فريداً ينتهي بـ ‎_bot (مثل my_mika_bot).</string>
+    <string name="telegram_step1_sub">اضغط فتح (ينسخ ‎/newbot تلقائياً)، أرسله إلى ‎@BotFather، اختر اسماً ثم اسم مستخدم فريداً ينتهي بـ ‎_bot (مثل my_alvis_bot).</string>
     <string name="telegram_open_botfather">فتح</string>
     <string name="telegram_step2_title">2. انسخ رمز HTTP API</string>
     <string name="telegram_step2_sub">انسخ رمز API الذي يرسله ‎@BotFather، الصقه أدناه واضغط تحقق واقتران.</string>
@@ -41,18 +41,18 @@
     <string name="telegram_open_in_telegram">فتح في Telegram</string>
     <string name="telegram_copy_pair_link">نسخ الرابط</string>
     <string name="telegram_pair_failed">فشل الربط أو انتهت مهلتة. يرجى المحاولة مرة أخرى.</string>
-    <string name="telegram_pair_welcome">تم الاتصال بـ Mika! أرسل أي مهمة أو سؤال أو صورة هنا.</string>
+    <string name="telegram_pair_welcome">تم الاتصال بـ ALVIS! أرسل أي مهمة أو سؤال أو صورة هنا.</string>
 
     <string name="telegram_connection">الاتصال</string>
     <string name="telegram_receive">استقبال رسائل Telegram</string>
     <string name="telegram_allow_unlock">السماح بفتح القفل عن بُعد</string>
-    <string name="telegram_allow_unlock_sub">متوقف افتراضياً. إذا كان هاتفك مقفلاً عند مراسلة Mika في Telegram، يسمح لها بإيقاظ الشاشة وفتحها برمز PIN أو كلمة المرور المحفوظة.</string>
+    <string name="telegram_allow_unlock_sub">متوقف افتراضياً. إذا كان هاتفك مقفلاً عند مراسلة ALVIS في Telegram، يسمح لها بإيقاظ الشاشة وفتحها برمز PIN أو كلمة المرور المحفوظة.</string>
     <string name="telegram_allow_unlock_foot">احفظ رمز PIN أو كلمة مرور قفل الشاشة في %1$s › %2$s › %3$s قبل تفعيل فتح القفل عن بُعد.</string>
     <string name="telegram_bot_label">البوت</string>
     <string name="telegram_owner_label">المالك المربوط</string>
     <string name="telegram_test_send">إرسال اختبار</string>
     <string name="telegram_open_bot_chat">فتح المحادثة</string>
-    <string name="telegram_test_message">مرحبًا من Mika! الإرسال عبر Telegram يعمل بنجاح.</string>
+    <string name="telegram_test_message">مرحبًا من ALVIS! الإرسال عبر Telegram يعمل بنجاح.</string>
     <string name="telegram_test_ok">تم إرسال رسالة الاختبار إلى Telegram</string>
     <string name="telegram_unbind">إلغاء ربط البوت</string>
     <string name="telegram_unbind_confirm">هل تريد إزالة رمز البوت المحفوظ وإلغاء ربط حساب Telegram؟ يمكنك إعادة الربط في أي وقت.</string>
@@ -64,9 +64,9 @@
     <string name="telegram_cap_images">إرسال واستقبال الصور</string>
     <string name="telegram_cap_long_replies">تقسيم الردود الطويلة تلقائيًا (أكثر من 4096 حرفًا)</string>
     <string name="telegram_cap_phone">أتمتة الهاتف وفتح القفل عن بُعد</string>
-    <string name="telegram_footer">محادثة خاصة فردية فقط: حسابك المقترن في Telegram فقط يمكنه مخاطبة Mika؛ المجموعات والآخرون يتم تجاهلهم.</string>
+    <string name="telegram_footer">محادثة خاصة فردية فقط: حسابك المقترن في Telegram فقط يمكنه مخاطبة ALVIS؛ المجموعات والآخرون يتم تجاهلهم.</string>
 
-    <string name="telegram_notif_title">Mika Telegram نشط</string>
+    <string name="telegram_notif_title">ALVIS Telegram نشط</string>
     <string name="telegram_notif_body">جارٍ الاستماع للأوامر الخاصة من حساب Telegram المربوط</string>
     <string name="telegram_turn_off">إيقاف</string>
     <string name="telegram_image_receive_failed">تعذر استلام الصور ولم تبدأ أي مهمة. يرجى إعادة إرسال صور أقل أو أصغر.</string>

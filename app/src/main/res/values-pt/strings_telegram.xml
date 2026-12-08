@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="telegram_title">Telegram</string>
-    <string name="telegram_intro">Converse com a Mika pelo Telegram em qualquer dispositivo usando seu próprio bot privado. Nada passa por um servidor compartilhado.</string>
+    <string name="telegram_intro">Converse com a ALVIS pelo Telegram em qualquer dispositivo usando seu próprio bot privado. Nada passa por um servidor compartilhado.</string>
 
     <string name="telegram_status_connected">Conectado</string>
     <string name="telegram_status_connecting">Conectando</string>
@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">Configuração rápida</string>
     <string name="telegram_setup_guide_note">Cada usuário usa seu próprio bot privado para que as mensagens nunca passem por um servidor compartilhado.</string>
     <string name="telegram_step1_title">1. Crie um bot com @BotFather</string>
-    <string name="telegram_step1_sub">Toque em Abrir (copia /newbot para você), envie para @BotFather, escolha um nome e depois um nome de usuário único terminado em _bot (ex: my_mika_bot).</string>
+    <string name="telegram_step1_sub">Toque em Abrir (copia /newbot para você), envie para @BotFather, escolha um nome e depois um nome de usuário único terminado em _bot (ex: my_alvis_bot).</string>
     <string name="telegram_open_botfather">Abrir</string>
     <string name="telegram_step2_title">2. Copie o token HTTP API</string>
     <string name="telegram_step2_sub">Copie o token que @BotFather enviar, cole abaixo e toque em Verificar e parear.</string>
@@ -41,7 +41,7 @@
     <string name="telegram_open_in_telegram">Abrir no Telegram</string>
     <string name="telegram_copy_pair_link">Copiar link</string>
     <string name="telegram_pair_failed">Falha ou tempo esgotado ao parear. Tente novamente.</string>
-    <string name="telegram_pair_welcome">Conectado à Mika! Envie qualquer tarefa, pergunta ou imagem aqui.</string>
+    <string name="telegram_pair_welcome">Conectado à ALVIS! Envie qualquer tarefa, pergunta ou imagem aqui.</string>
 
     <string name="telegram_connection">Conexão</string>
     <string name="telegram_receive">Receber mensagens do Telegram</string>
@@ -52,7 +52,7 @@
     <string name="telegram_owner_label">Dono pareado</string>
     <string name="telegram_test_send">Enviar teste</string>
     <string name="telegram_open_bot_chat">Abrir chat</string>
-    <string name="telegram_test_message">Olá da Mika! O envio pelo Telegram está funcionando.</string>
+    <string name="telegram_test_message">Olá da ALVIS! O envio pelo Telegram está funcionando.</string>
     <string name="telegram_test_ok">Mensagem de teste enviada para o Telegram</string>
     <string name="telegram_unbind">Desvincular bot</string>
     <string name="telegram_unbind_confirm">Remover o token salvo e desvincular sua conta do Telegram? Você pode parear novamente quando quiser.</string>
@@ -64,9 +64,9 @@
     <string name="telegram_cap_images">Enviar e receber imagens</string>
     <string name="telegram_cap_long_replies">Dividir respostas longas (4096+ caracteres)</string>
     <string name="telegram_cap_phone">Automação do celular e desbloqueio remoto</string>
-    <string name="telegram_footer">Apenas chat privado 1 a 1: somente sua conta pareada do Telegram pode falar com a Mika; grupos e outras pessoas são ignorados.</string>
+    <string name="telegram_footer">Apenas chat privado 1 a 1: somente sua conta pareada do Telegram pode falar com a ALVIS; grupos e outras pessoas são ignorados.</string>
 
-    <string name="telegram_notif_title">Mika Telegram ativo</string>
+    <string name="telegram_notif_title">ALVIS Telegram ativo</string>
     <string name="telegram_notif_body">Ouvindo comandos privados da sua conta pareada do Telegram</string>
     <string name="telegram_turn_off">Desativar</string>
     <string name="telegram_image_receive_failed">Não foi possível receber as imagens. Nenhuma tarefa foi iniciada; reenvie menos imagens ou menores.</string>

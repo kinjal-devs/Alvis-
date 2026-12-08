@@ -1,6 +1,6 @@
 # ALVIS Android integration
 
-ALVIS is the final application and repository. Keep the original ALVIS dark navy/cyan answer-display design as the visual source of truth; do not replace it with Mika or Coucou product screens.
+ALVIS is the final application and repository. Keep the original ALVIS dark navy/cyan answer-display design as the visual source of truth; do not replace it with ALVIS or Coucou product screens.
 
 ## Source foundations
 
@@ -21,16 +21,16 @@ ALVIS is the final application and repository. Keep the original ALVIS dark navy
 
 ## Repository safety and licensing
 
-- Keep Mika's original third-party notices and license.
+- Keep ALVIS's original third-party notices and license.
 - Keep Coucou's MIT license at `references/COUCOU-ANDROID-LICENSE` and retain notices for any adapted source.
 - Do not copy private signing keys, API keys, tokens, or local secrets into Git.
 - Request only the Android permissions needed for enabled ALVIS features; sensitive phone permissions require a clear user-facing reason and explicit opt-in.
 
 ## Current verified state
 
-- Mika's Android `app/` and `core/` source trees and the Coucou Android reference tree are present in this repository.
+- ALVIS's Android `app/` and `core/` source trees and the Coucou Android reference tree are present in this repository.
 - The original ALVIS `index.html` is preserved.
-- The imported Android app still uses the `com.wangzan101.mika` namespace and application ID, and its app label/product UI have not yet been fully rebranded.
+- The imported Android app still uses the `com.alvis.assistant` namespace and application ID, and its app label/product UI have not yet been fully rebranded.
 - Coucou is currently a reference tree, not an integrated ALVIS overlay.
 - The browser preview has no AI backend.
 - The Android build and tests have not yet been confirmed green in this repository.
