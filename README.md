@@ -18,3 +18,6 @@ The Android project uses Gradle and JDK 17. A successful CI run will publish a d
 The source foundation has been imported, but ALVIS is **not yet a finished assistant**. The Android app has not yet been rebranded and integrated with the ALVIS UI, the Coucou island is not yet adapted into the app, and the "Wake up ALVIS" wake phrase is not yet implemented. The browser preview is display-only and has no AI backend.
 
 See [Android integration status](docs/ANDROID_INTEGRATION.md) before treating this repository as release-ready.
+
+
+The ALVIS source-identity migration is maintained in `scripts/rebrand-to-alvis.py` and is applied by the repository workflow.
