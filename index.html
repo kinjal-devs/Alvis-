@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<title>ALVIS — Personal AI</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#111e2d;--line:#26364b;--muted:#8295ad;--text:#eaf3ff;--cyan:#55c8ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#15314b 0,transparent 50%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center}
+.app{width:min(100%,760px);min-height:100vh;padding:24px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center}.mark{height:44px;width:44px;border-radius:14px;background:#102a42;display:grid;place-items:center;color:var(--cyan);font-size:22px;box-shadow:inset 0 0 22px #24577b55}
+h1{font-size:17px;letter-spacing:.16em;margin:0}.sub{font-size:12px;color:var(--muted)}.status{font-size:11px;color:#8de0b4;border:1px solid #285b49;background:#10281f;padding:5px 10px;border-radius:99px}
+main{flex:1;display:flex;flex-direction:column;padding:clamp(30px,9vh,90px) 0 30px;gap:24px}
+.intro h2{font-size:clamp(32px,7vw,48px);letter-spacing:-.04em;margin:0 0 8px}.intro p{margin:0;color:var(--muted)}
+.message{background:linear-gradient(145deg,#142438,#101b29);border:1px solid var(--line);border-radius:20px;padding:20px;max-width:620px;box-shadow:0 18px 50px #0003}
+.msghead{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-weight:650}.spark{color:var(--cyan);font-size:18px}.tag{margin-left:auto;color:var(--muted);font-size:11px;font-weight:400}.message p{margin:0;color:#d7e5f5}
+#conversation{display:flex;flex-direction:column;gap:14px}.user{align-self:flex-end;background:#12314a;border:1px solid #245476;border-radius:18px 18px 4px 18px;padding:12px 16px;max-width:85%;white-space:pre-wrap}.notice{align-self:flex-start;color:#a9bbcf;background:#101a27;border:1px solid var(--line);padding:12px 15px;border-radius:14px;max-width:90%;font-size:14px}
+.composer{border:1px solid #31445b;background:#0e1825;border-radius:18px;padding:8px;display:flex;gap:8px;box-shadow:0 12px 40px #0004}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:10px 12px}input::placeholder{color:#71849b}
+button{border:0;border-radius:13px;background:var(--cyan);color:#071522;font-weight:700;padding:0 18px;cursor:pointer}button:hover{filter:brightness(1.08)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+footer{text-align:center;color:#71849b;font-size:11px;padding:18px 0 4px}
+@media(max-width:520px){.app{padding:16px}.message{padding:17px}.composer{position:sticky;bottom:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="mark" aria-hidden="true">✳</div><div><h1>ALVIS</h1><div class="sub">Personal AI assistant</div></div></div><div class="status">DISPLAY PREVIEW</div></header>
+<main>
+<section class="intro"><h2>Hello.</h2><p>What would you like to know?</p></section>
+<div class="message"><div class="msghead"><span class="spark">✧</span> ALVIS <span class="tag">WELCOME</span></div><p>Your answers will appear here. This is the first browser preview of the ALVIS interface. The AI service will be connected in a later step.</p></div>
+<div id="conversation" aria-live="polite"></div>
+</main>
+<form class="composer" id="ask"><input id="question" autocomplete="off" placeholder="Ask ALVIS anything..." aria-label="Your question"><button type="submit" aria-label="Send question">Send ↗</button></form>
+<footer>ALVIS · Temporary answer display · AI connection pending</footer>
+</div>
+<script>
+const form=document.querySelector('#ask'),input=document.querySelector('#question'),conversation=document.querySelector('#conversation');
+form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;const user=document.createElement('div');user.className='user';user.textContent=q;conversation.append(user);const note=document.createElement('div');note.className='notice';note.textContent='Your question is displayed. ALVIS is not connected to an AI service yet, so a real answer will be available after the backend is added.';conversation.append(note);input.value='';input.focus();});
+</script>
+</body>
+</html>
