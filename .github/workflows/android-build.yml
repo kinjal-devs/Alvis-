@@ -1,4 +1,4 @@
-name: Android build and tests
+name: Android build and tests (ALVIS)
 on:
   push:
     branches: [main, alvis-ready]
