@@ -1,5 +1,10 @@
 name: Apply ALVIS rebrand
 on:
+  push:
+    branches: [alvis-ready]
+    paths:
+      - "scripts/rebrand-to-alvis.py"
+      - ".github/workflows/rebrand-alvis.yml"
   workflow_dispatch:
     inputs:
       target_branch:
@@ -18,13 +23,13 @@ jobs:
       - name: Checkout target branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.target_branch }}
+          ref: ${{ inputs.target_branch || github.ref_name }}
           fetch-depth: 0
       - name: Apply ALVIS identity
         run: python3 scripts/rebrand-to-alvis.py
       - name: Commit rebrand
         env:
-          TARGET_BRANCH: ${{ inputs.target_branch }}
+          TARGET_BRANCH: ${{ inputs.target_branch || github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
