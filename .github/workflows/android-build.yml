@@ -10,10 +10,10 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: android-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,6 +34,17 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Apply ALVIS identity migration
+        run: python3 scripts/rebrand-to-alvis.py
+      - name: Commit ALVIS rebrand
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet || [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "Rebrand Android product identity as ALVIS"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Build debug APK and run JVM tests
         run: ./gradlew --no-daemon :app:assembleDebug :core:test :app:testDebugUnitTest -x :core:repoTest
       - name: Upload debug APK
