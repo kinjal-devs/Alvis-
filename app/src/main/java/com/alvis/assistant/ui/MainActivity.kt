@@ -41,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -550,6 +552,7 @@ private fun ALVISRoot(
     onCallStandbyOpened: () -> Unit = {},
 ) {
     val context = LocalContext.current
+    var showNativeChat by rememberSaveable { mutableStateOf(false) }
     var focusedCallHistoryId by remember { mutableStateOf<String?>(null) }
     val personalStart = remember { FeatureFlags.get(context).personalStart() }
     val nav = rememberNavStack(if (personalStart && requestedConversation == null) Route.Personal else Route.Chat)
@@ -591,6 +594,15 @@ private fun ALVISRoot(
     val hasMain = roles.hasMain
     val check = Prerequisites.check(status, hasMain)
     val app = context.applicationContext as ALVISApp
+    // Keep the floating island subscribed to the same assistant state even when ALVIS is in the background.
+    val islandOverlay = remember(context) { AlvisIslandOverlay(context.applicationContext) }
+    LaunchedEffect(app.chat) {
+        app.chat.ui.collect { islandOverlay.update(it) }
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { islandOverlay.onResume() }
+    DisposableEffect(islandOverlay) {
+        onDispose { islandOverlay.dispose() }
+    }
     val personasOn = FeatureFlags.get(context).persona()
     // 通话入口:输入栏常驻听筒按钮;信号一涨就亮出通话页(直开 extra 或按钮都行)
     var localVoiceCall by remember { mutableIntStateOf(0) }
@@ -818,7 +830,15 @@ private fun ALVISRoot(
                             onModels = { nav.push(Route.Models) },
                             onPickSpeech = { nav.push(Route.SpeechModel) },
                             onOpenVoicePacks = { nav.push(Route.VoicePacks) },
-                        ) else ChatScreen(
+                        ) else if (!showNativeChat) {
+                            AlvisWebChat(
+                                vm = app.chat,
+                                check = check,
+                                onOpenNativeChat = { showNativeChat = true },
+                                onToggleIsland = { islandOverlay.toggle() },
+                            )
+                        } else Box(Modifier.fillMaxSize()) {
+                            ChatScreen(
                             vm = app.chat,
                             check = check,
                             frames = app.taskState.frames,
@@ -854,7 +874,12 @@ private fun ALVISRoot(
                                 }
                             },
                             openCallSettings = { nav.push(Route.CallMode) },
-                        )
+                            )
+                            TextButton(
+                                onClick = { showNativeChat = false },
+                                modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 48.dp, end = 12.dp),
+                            ) { Text("ALVIS UI") }
+                        }
                     }
                     var installUpdate by remember { mutableStateOf<ReleaseInfo?>(null) }
                     readyRelease?.let { release ->

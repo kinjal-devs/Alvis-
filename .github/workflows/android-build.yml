@@ -45,12 +45,15 @@ jobs:
             git commit -m "Rebrand Android product identity as ALVIS"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
-      - name: Build debug APK and run JVM tests
-        run: ./gradlew --no-daemon :app:assembleDebug :core:test :app:testDebugUnitTest -x :core:repoTest
+      - name: Build debug APK
+        run: ./gradlew --no-daemon :app:assembleDebug
       - name: Upload debug APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: alvis-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Run JVM tests
+        run: ./gradlew --no-daemon :core:test :app:testDebugUnitTest -x :core:repoTest
