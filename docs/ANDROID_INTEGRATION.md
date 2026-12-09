@@ -19,6 +19,10 @@ ALVIS is the final application and repository. Keep the original ALVIS dark navy
 7. Connect the floating island to ALVIS assistant/voice state and provide a reliable way to open the full ALVIS screen.
 8. Verify Android build, unit tests, install/launch, network AI flow, offline behavior, overlay permission flow, wake-word behavior, and lifecycle/battery behavior before release.
 
+## Material Capsule-inspired ALVIS capsule
+
+The planned ALVIS-owned capsule feature set and Android integration boundaries are documented in [Material Capsule module specification](MATERIAL_CAPSULE_MODULE.md). This is an implementation plan, not a claim that the runtime is already built. Preserve the existing ALVIS UI and integrate the capsule as an optional, separately permissioned module. Do not request overlay or notification access until the user enables the corresponding feature.
+
 ## Repository safety and licensing
 
 - Keep ALVIS's original third-party notices and license.
@@ -43,6 +47,12 @@ ALVIS is the final application and repository. Keep the original ALVIS dark navy
 - [ ] ALVIS UI connected to assistant conversation/provider layer
 - [ ] Cloud provider configuration without committed secrets
 - [ ] Offline capability verification and user-facing mode status
+- [ ] Material Capsule-inspired ALVIS capsule: compact/expanded UI and overlay lifecycle
+- [ ] Optional notification listener and supported inline replies
+- [ ] Media session controls and playback progress
+- [ ] Charging and supported download progress cards
+- [ ] Optional quick actions (volume, brightness, flashlight, app shortcuts)
+- [ ] Capsule gestures, ALVIS theme settings, privacy controls, and lifecycle tests
 - [ ] Coucou floating island adapted and connected to ALVIS
 - [ ] Isolated "Wake up ALVIS" wake-word component
 - [ ] Android permissions, foreground service, and lifecycle verified
