@@ -1,36 +1,60 @@
 # ALVIS Android integration
 
-ALVIS is the final application and repository. The existing `index.html` remains the visual source of truth for the ALVIS chat/answer screen.
+ALVIS is the final application and repository. Keep the original ALVIS dark navy/cyan answer-display design as the visual source of truth; do not replace it with ALVIS or Coucou product screens.
 
-## Source projects
+## Source foundations
 
 - ALVIS UI: https://github.com/kinjal-devs/Alvis-
-- Mika Android assistant foundation: https://github.com/kinjal-devs/mika
-- Coucou Android floating-island implementation: https://github.com/Louis-CFM/coucou/tree/main/android
+- Android assistant foundation: https://github.com/kinjal-devs/mika
+- Coucou Android reference: https://github.com/Louis-CFM/coucou/tree/main/android
 
-## Integration decisions
+## Required integration
 
-1. Keep the ALVIS visual identity and answer-display UI. Do not replace it with Mika or Coucou screens.
-2. Bring Mika's Android app/core modules into this repository as the assistant foundation. Preserve useful AI provider, conversation, memory, speech, and offline capabilities; rebrand packages/application metadata to ALVIS during integration.
-3. Bring selected Coucou Android island components into ALVIS: island overlay/presentation, geometry, motion, Mochi rendering/animation where useful, and related permission/overlay handling. Do not bring desktop/macOS code or Coucou's unrelated remote-agent product features.
-4. Keep the wake-word implementation isolated as an ALVIS voice module, using the phrase **Wake up ALVIS**. Integrate it through a narrow interface so it does not destabilize Mika's existing voice stack.
-5. ALVIS remains one Android app. Do not create separate Mika or Coucou apps.
-6. Keep the current simple ALVIS web preview deploy workflow; Android build workflow should be separate and minimal.
+1. Rebrand the Android application to ALVIS (application ID, app label, visible strings, launcher identity, About/support links, and build metadata) while preserving the upstream package namespace until Kotlin packages and generated references can be migrated safely.
+2. Keep ALVIS as one Android app. Adapt only the Coucou Android floating-island/pill presentation and its required resources/dependencies; do not ship a separate Coucou app or its computer-link product.
+3. Connect the ALVIS UI to the assistant conversation/provider layer. The existing root `index.html` is currently a browser-only display preview and is not connected to AI.
+4. Add the requested cloud AI provider(s) with user-configurable credentials and clear error/usage states. Never commit API keys or private credentials.
+5. Preserve offline capabilities that are actually supported by the imported Android foundation; clearly distinguish offline from cloud-only features.
+6. Implement the wake phrase **Wake up ALVIS** in an isolated wake-word component. It must use explicit microphone permission/foreground-service behavior and must not replace or destabilize the existing speech-recognition stack.
+7. Connect the floating island to ALVIS assistant/voice state and provide a reliable way to open the full ALVIS screen.
+8. Verify Android build, unit tests, install/launch, network AI flow, offline behavior, overlay permission flow, wake-word behavior, and lifecycle/battery behavior before release.
 
-## Migration order
+## Material Capsule-inspired ALVIS capsule
 
-- [ ] Import Mika Gradle project structure and Android source into this repository without overwriting the ALVIS web preview.
-- [ ] Import the selected Coucou Android island code and required resources/dependencies.
-- [ ] Reconcile manifests, Gradle plugins/dependencies, application ID, namespace, permissions, and foreground/overlay service declarations.
-- [ ] Connect the ALVIS UI to Mika's assistant session/provider layer.
-- [ ] Connect the floating island to ALVIS assistant/voice state.
-- [ ] Add the isolated "Wake up ALVIS" wake-word module.
-- [ ] Build and run unit tests; then build a debug APK.
+The planned ALVIS-owned capsule feature set and Android integration boundaries are documented in [Material Capsule module specification](MATERIAL_CAPSULE_MODULE.md). This is an implementation plan, not a claim that the runtime is already built. Preserve the existing ALVIS UI and integrate the capsule as an optional, separately permissioned module. Do not request overlay or notification access until the user enables the corresponding feature.
 
-## Licensing and attribution
+## Repository safety and licensing
 
-Mika's source is distributed with its own repository license and third-party notices. Coucou's Android code has its own MIT license at `android/LICENSE`; retain the required copyright/license notices for any copied or adapted code. Preserve all third-party notices and do not copy signing keys, local secrets, or generated build outputs.
+- Keep ALVIS's original third-party notices and license.
+- Keep Coucou's MIT license at `references/COUCOU-ANDROID-LICENSE` and retain notices for any adapted source.
+- Do not copy private signing keys, API keys, tokens, or local secrets into Git.
+- Request only the Android permissions needed for enabled ALVIS features; sensitive phone permissions require a clear user-facing reason and explicit opt-in.
 
-## Current migration status
+## Current verified state
 
-This branch establishes ALVIS as the integration target and records the verified source locations and migration boundaries. Source code has not yet been bulk-copied or built; the Android source trees need a coordinated import and Gradle/manifest reconciliation rather than a blind file overwrite.
+- ALVIS's Android `app/` and `core/` source trees and the Coucou Android reference tree are present in this repository.
+- The original ALVIS `index.html` is preserved.
+- The imported Android app still uses the `com.alvis.assistant` namespace and application ID, and its app label/product UI have not yet been fully rebranded.
+- Coucou is currently a reference tree, not an integrated ALVIS overlay.
+- The browser preview has no AI backend.
+- The Android build and tests have not yet been confirmed green in this repository.
+- The latest Pages deployment failed at the deploy action after artifact upload; the workflow is being narrowed to upload only the preview page instead of the full Android repository.
+
+## Completion checklist
+
+- [ ] ALVIS Android identity and branding
+- [ ] Android CI build and test suite green
+- [ ] ALVIS UI connected to assistant conversation/provider layer
+- [ ] Cloud provider configuration without committed secrets
+- [ ] Offline capability verification and user-facing mode status
+- [ ] Material Capsule-inspired ALVIS capsule: compact/expanded UI and overlay lifecycle
+- [ ] Optional notification listener and supported inline replies
+- [ ] Media session controls and playback progress
+- [ ] Charging and supported download progress cards
+- [ ] Optional quick actions (volume, brightness, flashlight, app shortcuts)
+- [ ] Capsule gestures, ALVIS theme settings, privacy controls, and lifecycle tests
+- [ ] Coucou floating island adapted and connected to ALVIS
+- [ ] Isolated "Wake up ALVIS" wake-word component
+- [ ] Android permissions, foreground service, and lifecycle verified
+- [ ] Debug APK install/launch verified on a physical Android device
+- [ ] Release signing configured outside Git and release APK verified

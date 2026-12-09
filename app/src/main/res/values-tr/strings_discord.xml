@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Kendi botunuzla özel Discord DM üzerinden Mika’yı yönetin</string>
-    <string name="discord_intro">Kendi botunuzla Discord’da özel DM üzerinden Mika ile sohbet edin. Hiçbir şey paylaşımlı bir sunucudan geçmez.</string>
+    <string name="discord_entry_subtitle">Kendi botunuzla özel Discord DM üzerinden ALVIS’yı yönetin</string>
+    <string name="discord_intro">Kendi botunuzla Discord’da özel DM üzerinden ALVIS ile sohbet edin. Hiçbir şey paylaşımlı bir sunucudan geçmez.</string>
     <string name="discord_entry_unbound">Bağlı değil</string>
     <string name="discord_entry_paused">Duraklatıldı</string>
     <string name="discord_entry_connected">Bağlı</string>
@@ -23,7 +23,7 @@
     <string name="discord_open_bot_dm">Bot DM’ini aç</string>
     <string name="discord_waiting_pair">Eşleştirme DM’iniz bekleniyor…</string>
     <string name="discord_change_token">Farklı token kullan</string>
-    <string name="discord_pair_confirmed_reply">Mika ile eşleştirildi! Artık bu DM üzerinden görev ve görsel gönderebilirsiniz.</string>
+    <string name="discord_pair_confirmed_reply">ALVIS ile eşleştirildi! Artık bu DM üzerinden görev ve görsel gönderebilirsiniz.</string>
     <string name="discord_pair_success">Discord botu eşleştirildi</string>
     <string name="discord_status_connected">Bağlı</string>
     <string name="discord_status_connected_detail">Özel DM’leriniz %1$s olarak dinleniyor.</string>
@@ -38,13 +38,13 @@
     <string name="discord_bot_label">Bot</string>
     <string name="discord_owner_label">Eşleştirilen sahip</string>
     <string name="discord_receive_title">Discord mesajlarını al</string>
-    <string name="discord_receive_subtitle">Mika’nın DM’lerinizi alabilmesi için Discord’u arka planda bağlı tutun</string>
+    <string name="discord_receive_subtitle">ALVIS’nın DM’lerinizi alabilmesi için Discord’u arka planda bağlı tutun</string>
     <string name="discord_unlock_title">Uzaktan ekran kilidi açma</string>
-    <string name="discord_unlock_subtitle">Varsayılan olarak kapalıdır. Mika’ya DM attığınızda telefonunuz kilitliyse, kayıtlı PIN veya şifrenizle ekranı açmasına izin verir.</string>
+    <string name="discord_unlock_subtitle">Varsayılan olarak kapalıdır. ALVIS’ya DM attığınızda telefonunuz kilitliyse, kayıtlı PIN veya şifrenizle ekranı açmasına izin verir.</string>
     <string name="discord_actions_section">İşlemler</string>
     <string name="discord_send_test">Test mesajı gönder</string>
     <string name="discord_sending_test">Gönderiliyor…</string>
-    <string name="discord_test_message">Mika’dan merhaba! Discord kanalınız bağlı ve hazır.</string>
+    <string name="discord_test_message">ALVIS’dan merhaba! Discord kanalınız bağlı ve hazır.</string>
     <string name="discord_test_sent">Test mesajı gönderildi</string>
     <string name="discord_test_failed">Test mesajı gönderilemedi</string>
     <string name="discord_unbind">Discord botunun bağlantısını kes</string>
@@ -75,5 +75,5 @@
     <string name="discord_cap_long_replies">Uzun yanıtlar (otomatik bölme)</string>
     <string name="discord_cap_phone">Uzaktan telefon görevleri</string>
     <string name="discord_supported">Destekleniyor</string>
-    <string name="discord_footer">Yalnızca özel DM’ler: Mika ile sadece eşleştirilmiş Discord hesabınız konuşabilir; sunucu kanalları ve diğer kişiler yok sayılır. Token telefonunuzda güvenle saklanır.</string>
+    <string name="discord_footer">Yalnızca özel DM’ler: ALVIS ile sadece eşleştirilmiş Discord hesabınız konuşabilir; sunucu kanalları ve diğer kişiler yok sayılır. Token telefonunuzda güvenle saklanır.</string>
 </resources>
