@@ -57,7 +57,7 @@ internal fun AlvisWebChat(
             viewModel = vm,
             prerequisites = { latestCheck.value },
             openNativeChat = { latestOpenNativeChat.value.invoke() },
-            toggleIsland = { latestToggleIsland.value.invoke() },
+            onToggleIsland = { latestToggleIsland.value.invoke() },
         )
     }
     val assetLoader = remember(context) {
@@ -127,7 +127,7 @@ internal class AlvisJavascriptBridge(
     private val viewModel: ChatViewModel,
     private val prerequisites: () -> Prerequisites.Check,
     private val openNativeChat: () -> Unit,
-    private val toggleIsland: () -> Unit,
+    private val onToggleIsland: () -> Unit,
 ) {
     private val main = Handler(Looper.getMainLooper())
 
@@ -154,7 +154,7 @@ internal class AlvisJavascriptBridge(
 
     @JavascriptInterface
     fun toggleIsland() {
-        main.post { toggleIsland() }
+        main.post { onToggleIsland.invoke() }
     }
 }
 
