@@ -594,6 +594,15 @@ private fun ALVISRoot(
     val hasMain = roles.hasMain
     val check = Prerequisites.check(status, hasMain)
     val app = context.applicationContext as ALVISApp
+    // Keep the floating island subscribed to the same assistant state even when ALVIS is in the background.
+    val islandOverlay = remember(context) { AlvisIslandOverlay(context.applicationContext) }
+    LaunchedEffect(app.chat) {
+        app.chat.ui.collect { islandOverlay.update(it) }
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { islandOverlay.onResume() }
+    DisposableEffect(islandOverlay) {
+        onDispose { islandOverlay.dispose() }
+    }
     val personasOn = FeatureFlags.get(context).persona()
     // 通话入口:输入栏常驻听筒按钮;信号一涨就亮出通话页(直开 extra 或按钮都行)
     var localVoiceCall by remember { mutableIntStateOf(0) }
@@ -826,6 +835,7 @@ private fun ALVISRoot(
                                 vm = app.chat,
                                 check = check,
                                 onOpenNativeChat = { showNativeChat = true },
+                                onToggleIsland = { islandOverlay.toggle() },
                             )
                         } else Box(Modifier.fillMaxSize()) {
                             ChatScreen(
