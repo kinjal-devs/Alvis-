@@ -126,6 +126,7 @@ internal class AlvisIslandOverlay(context: Context) {
             status is ExchangeStatus.NeedsConfirmation ||
             status is ExchangeStatus.NeedsTakeover ||
             System.currentTimeMillis() < lingerUntil
+        val visibleStatusLabel = if (terminal && !busy && System.currentTimeMillis() >= lingerUntil) "Ready" else statusLabel
         val panel = ensureRoot()
         panel.removeAllViews()
         panel.orientation = LinearLayout.VERTICAL
@@ -151,7 +152,7 @@ internal class AlvisIslandOverlay(context: Context) {
             letterSpacing = .12f
         }, LinearLayout.LayoutParams(0, dp(22), 1f))
         heading.addView(TextView(appContext).apply {
-            text = statusLabel.uppercase()
+            text = visibleStatusLabel.uppercase()
             setTextColor(if (busy) CYAN else Color.rgb(141, 224, 180))
             textSize = 9f
             letterSpacing = .08f
@@ -174,6 +175,22 @@ internal class AlvisIslandOverlay(context: Context) {
             ellipsize = android.text.TextUtils.TruncateAt.END
             setPadding(0, dp(6), 0, 0)
         })
+        if (expanded && busy) {
+            panel.addView(LinearLayout(appContext).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, dp(8), 0, 0)
+                repeat(5) { index ->
+                    addView(View(appContext).apply {
+                        background = GradientDrawable().apply {
+                            setColor(CYAN)
+                            cornerRadius = dp(3).toFloat()
+                        }
+                    }, LinearLayout.LayoutParams(0, dp(3), 1f).apply {
+                        if (index < 4) marginEnd = dp(4)
+                    })
+                }
+            }, LinearLayout.LayoutParams(-1, dp(11)))
+        }
         if (expanded) {
             panel.addView(TextView(appContext).apply {
                 text = "Tap to open ALVIS  ·  Swipe up to dismiss"
