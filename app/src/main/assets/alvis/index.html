@@ -29,7 +29,7 @@ footer{text-align:center;color:#71849b;font-size:11px;padding:18px 0 4px}
 <div class="app">
 <header>
   <div class="brand"><div class="mark" aria-hidden="true">✳</div><div><h1>ALVIS</h1><div class="sub">Personal AI assistant</div></div></div>
-  <div class="toolbar"><button class="secondary" id="newChat" type="button">New chat</button><button class="secondary" id="nativeChat" type="button">Tools</button><div class="status" id="connection">CONNECTING</div></div>
+  <div class="toolbar"><button class="secondary" id="newChat" type="button">New chat</button><button class="secondary" id="stopChat" type="button" hidden>Stop</button><button class="secondary" id="nativeChat" type="button">Tools</button><div class="status" id="connection">CONNECTING</div></div>
 </header>
 <main>
   <section class="intro"><h2>Hello.</h2><p>What would you like to know?</p></section>
@@ -42,12 +42,13 @@ footer{text-align:center;color:#71849b;font-size:11px;padding:18px 0 4px}
 <script>
 const form=document.querySelector('#ask'),input=document.querySelector('#question'),conversation=document.querySelector('#conversation');
 const connection=document.querySelector('#connection'),welcome=document.querySelector('#welcome');
-const nativeChat=document.querySelector('#nativeChat');
+const nativeChat=document.querySelector('#nativeChat'),stopChat=document.querySelector('#stopChat');
 const connected=!!window.AlvisBridge;
 connection.textContent=connected?'CONNECTED':'BROWSER PREVIEW';
 welcome.textContent=connected?'Your messages are sent to the ALVIS Android assistant. Replies appear in this conversation.':'This is the ALVIS browser preview. Install the Android app to connect this interface to the on-device assistant.';
 nativeChat.hidden=!connected;
 document.querySelector('#newChat').addEventListener('click',()=>window.AlvisBridge?.newConversation());
+stopChat.addEventListener('click',()=>window.AlvisBridge?.stop());
 nativeChat.addEventListener('click',()=>window.AlvisBridge?.openNativeChat());
 function addBubble(kind,text){const node=document.createElement('div');node.className=kind;node.textContent=text;conversation.append(node);return node;}
 window.AlvisUI={render(state){
@@ -56,8 +57,9 @@ window.AlvisUI={render(state){
     if(exchange.goal)addBubble('user',exchange.goal);
     if(exchange.response)addBubble('notice',exchange.response);
   }
-  const last=(state.exchanges||[]).at(-1);
+  const exchanges=state.exchanges||[];const last=exchanges.length?exchanges[exchanges.length-1]:null;
   if(state.busy && (!last || !last.response))addBubble('notice','ALVIS is thinking…');
+  stopChat.hidden=!state.busy;
   connection.textContent='CONNECTED';
 }};
 form.addEventListener('submit',e=>{
