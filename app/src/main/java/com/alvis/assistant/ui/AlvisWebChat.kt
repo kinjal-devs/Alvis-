@@ -120,7 +120,7 @@ internal fun AlvisWebChat(
     }
 }
 
-private class AlvisJavascriptBridge(
+internal class AlvisJavascriptBridge(
     private val viewModel: ChatViewModel,
     private val prerequisites: () -> Prerequisites.Check,
     private val openNativeChat: () -> Unit,
