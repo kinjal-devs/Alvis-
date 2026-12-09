@@ -218,7 +218,7 @@ internal class AlvisIslandOverlay(context: Context) {
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            y = dp(10)
+            y = dp(32)
         }.also { params = it }
         layout.width = width
         layout.height = height
