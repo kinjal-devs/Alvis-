@@ -88,9 +88,9 @@ def main():
         launcher.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(LAUNCHER, launcher)
         launcher.chmod(0o755)
-        old_mika = rootfs / "usr/local/bin/mika"
-        if old_mika.exists() or old_mika.is_symlink():
-            old_mika.unlink()
+        old_alvis = rootfs / "usr/local/bin/alvis"
+        if old_alvis.exists() or old_alvis.is_symlink():
+            old_alvis.unlink()
 
         alpine = release_path.read_text().strip()
         records = []
