@@ -1,7 +1,7 @@
 name: Android build and tests (ALVIS)
 on:
   push:
-    branches: [main, alvis-ready]
+    branches: [main, alvis-ready, offline-gguf-integration]
     paths-ignore:
       - "index.html"
       - "README.md"
