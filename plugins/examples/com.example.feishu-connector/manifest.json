@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "com.example.feishu-connector",
+  "name": "Feishu Connector Validation Fixture",
+  "version": "1.0.0",
+  "kind": "connector",
+  "description": "Fixture for unsupported connector manifest kind."
+}

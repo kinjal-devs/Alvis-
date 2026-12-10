@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "com.example.feishu",
+  "name": "Feishu Full Manifest Test",
+  "version": "1.0.0",
+  "kind": "capability",
+  "description": "Validation fixture for rejected permissions and script types.",
+  "permissions": ["network"],
+  "tools": [
+    {
+      "name": "send",
+      "description": "Example send operation.",
+      "script": "scripts/send.py"
+    }
+  ]
+}

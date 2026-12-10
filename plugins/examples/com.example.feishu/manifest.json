@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "com.example.feishu",
+  "name": "Feishu Skill Sample",
+  "version": "1.0.0",
+  "kind": "capability",
+  "description": "Example Feishu connector skill.",
+  "skills": [
+    {"name": "feishu", "path": "skills/feishu", "display": "Feishu"}
+  ]
+}
